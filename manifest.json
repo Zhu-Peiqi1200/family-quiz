@@ -1,0 +1,10 @@
+{
+  "name": "家庭智能刷题",
+  "short_name": "家庭刷题",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#315fce",
+  "lang": "zh-CN",
+  "icons": []
+}

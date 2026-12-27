@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#315fce"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>家庭智能刷题</title>
+</head>
+<body>
+<header><div class="brand"><div class="logo">家</div><div><b>家庭智能刷题</b><small>私人题库 · 本地保存</small></div></div><button id="installHint" class="ghost">安装到主屏幕</button></header>
+<main>
+<section class="topline">
+  <div><label>当前答题人</label><select id="memberSelect"></select></div>
+  <button class="small" id="addMember">＋ 添加成员</button>
+</section>
+<nav class="tabs">
+<button class="tab active" data-tab="practice">开始答题</button><button class="tab" data-tab="bank">题库管理</button><button class="tab" data-tab="wrong">错题本</button><button class="tab" data-tab="stats">学习统计</button><button class="tab" data-tab="backup">备份与导入</button>
+</nav>
+<section id="practice" class="panel active">
+  <div class="section-head"><div><h1>开始练习</h1><p>按题型或范围筛选，提交后自动判分。</p></div><span id="questionCount" class="pill">0 道题</span></div>
+  <div class="filters"><select id="typeFilter"><option value="all">全部题型</option><option>单选题</option><option>多选题</option><option>判断题</option><option>简答题</option><option>主观题</option></select><select id="scopeFilter"><option value="all">全部题目</option><option value="wrong">只练错题</option></select></div>
+  <div id="quizArea" class="empty"><div class="emptyicon">✎</div><b>题库还没有题目</b><p>先到“备份与导入”导入 Excel、Word 或题库文件。</p><button class="primary" data-goto="backup">导入题目</button></div>
+</section>
+<section id="bank" class="panel">
+ <div class="section-head"><div><h1>题库管理</h1><p>题目保存在当前 iPhone 的浏览器本地。</p></div><button class="small" data-goto="backup">导入题目</button></div>
+ <input id="bankSearch" class="search" placeholder="搜索题干或知识点">
+ <div id="bankList" class="list"></div>
+</section>
+<section id="wrong" class="panel">
+ <div class="section-head"><div><h1>错题本</h1><p>按当前成员记录，可重新练习。</p></div><span id="wrongCount" class="pill">0 道</span></div>
+ <div id="wrongList" class="list"></div>
+</section>
+<section id="stats" class="panel">
+ <div class="section-head"><div><h1>学习统计</h1><p>统计当前成员在本机的答题记录。</p></div></div>
+ <div class="statgrid"><div class="stat"><small>答题次数</small><strong id="attempts">0</strong></div><div class="stat"><small>正确率</small><strong id="accuracy">0%</strong></div><div class="stat"><small>错题数量</small><strong id="wrongStat">0</strong></div></div>
+ <div class="card"><h3>最近答题</h3><div id="recent" class="muted">还没有答题记录。</div></div>
+</section>
+<section id="backup" class="panel">
+ <div class="section-head"><div><h1>备份与导入</h1><p>文件可以通过 AirDrop、微信或“文件”App传给家人。</p></div></div>
+ <div class="card"><h3>导出备份</h3><p>完整备份包含题库、家庭成员和当前手机上的答题记录。请妥善保存文件。</p><div class="actions"><button class="primary" id="exportAll">导出完整备份</button><button class="secondary" id="exportBank">只导出共享题库</button><button class="secondary" id="exportRecords">导出当前成员记录</button></div></div>
+ <div class="card"><h3>导入题目或恢复备份</h3><p>支持 JSON 备份/题库、CSV、Excel（.xlsx）和 Word（.docx）。导入题目时会追加到现有题库。</p><label class="filepick">选择文件<input id="importFile" type="file" accept=".json,.csv,.xlsx,.docx,application/json,text/csv"></label><div id="importStatus" class="muted"></div></div>
+ <div class="card"><h3>Excel / Word 模板格式</h3><p>建议表格第一行为列名，至少包含“题型”和“题目”。可选列：选项A、选项B、选项C、选项D、答案、解析、知识点。</p><p>Word 文档建议每道题单独一段，按下面格式编写：</p><pre>题型：单选题
+题目：以下哪项正确？
+A. 选项一
+B. 选项二
+答案：A
+解析：这是解析
+知识点：基础知识</pre><p class="muted">判断题答案填写“正确”或“错误”；多选题答案如“AC”；简答题/主观题可填写参考答案，答题后由家长人工评分。</p></div>
+ <div class="notice">本版本不含自动云同步或 AI 评分。不同手机的数据相互独立；共享题库请使用“只导出共享题库”传给其他成员。</div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="app.js"></script>
+</body></html>
